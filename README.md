@@ -13,6 +13,22 @@ Nodo de audio offline basado en **ESP32-C3 SuperMini** y amplificador **MAX98357
 
 ---
 
+## 📁 Estructura del repositorio
+
+```text
+esp32-c3-audio-node/
+├── README.md
+├── assets/
+│   ├── componentes-electronicos.jpg
+│   └── montaje-electronico.jpg
+└── esp32_audio_node/
+    ├── esp32_audio_node.ino
+    └── data/
+        └── JeSuisSam.mp3
+```
+
+---
+
 ## 🧰 Hardware y conexiones
 
 | MAX98357A | ESP32-C3 SuperMini | Función |
@@ -36,7 +52,19 @@ Nodo de audio offline basado en **ESP32-C3 SuperMini** y amplificador **MAX98357
 * **Partition Scheme:** `No OTA (2MB APP/2MB SPIFFS)` (`no_ota.csv`, bloque LittleFS `0x210000`–`0x3f0000`, `1966080` bytes)
 * **Erase All Flash Before Sketch Upload:** `Disabled` *(evita borrar los audios en LittleFS al reflashear)*
 * **Librería:** `ESP8266Audio`
-* **Plugin de archivos (IDE 2.x):** `arduino-littlefs-upload` (`Upload LittleFS to Pico/ESP8266/ESP32` desde `Ctrl+Shift+P`)
+
+---
+
+## 🔌 Instalación del plugin LittleFS y subida con `Ctrl+Shift+P`
+
+1. **Descargar el plugin:** descarga el release `.vsix` desde [earlephilhower/arduino-littlefs-upload](https://github.com/earlephilhower/arduino-littlefs-upload).
+2. **Ubicarlo en Arduino IDE 2.x:** crea la carpeta de plugins si no existe (`%USERPROFILE%\.arduinoIDE\plugins\` en Windows) y coloca ahí el archivo `.vsix` descargado.
+3. **Reiniciar el IDE:** cierra por completo Arduino IDE 2.x y vuelve a abrirlo para que reconozca el plugin.
+4. **Preparar el audio:** coloca tu archivo (por ejemplo `JeSuisSam.mp3`) dentro de la carpeta `data/` junto a `esp32_audio_node.ino`.
+5. **Subir el firmware (`→`):** conecta el ESP32-C3 por USB-C, selecciona el puerto `COM` y sube el `.ino`.
+6. **Liberar el puerto:** cierra el **Monitor Serie** (o cualquier consola que use el puerto `COM`) para evitar `PermissionError(13, 'Acceso denegado.')`.
+7. **Subir LittleFS:** presiona **`Ctrl+Shift+P`** en Arduino IDE 2.x, ejecuta **Upload LittleFS to Pico/ESP8266/ESP32** y espera a que termine con `Hash of data verified` y `Completed upload.`
+8. **Verificar:** abre el **Monitor Serie** a `115200` baudios y comprueba que se monte `LittleFS`, aparezca `/JeSuisSam.mp3` y arranque la reproducción por I2S.
 
 ---
 
