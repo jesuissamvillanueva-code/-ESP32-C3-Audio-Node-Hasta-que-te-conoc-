@@ -58,7 +58,7 @@ esp32-c3-audio-node/
 ## 🔌 Instalación del plugin LittleFS y subida con `Ctrl+Shift+P`
 
 1. **Descargar el plugin:** descarga el release `.vsix` desde [earlephilhower/arduino-littlefs-upload](https://github.com/earlephilhower/arduino-littlefs-upload).
-2. **Ubicarlo en Arduino IDE 2.x:** crea la carpeta de plugins si no existe (`%USERPROFILE%\.arduinoIDE\plugins\` en Windows) y coloca ahí el archivo `.vsix` descargado.
+2. **Ubicarlo en Arduino IDE 2.x:** crea la carpeta de plugins si no existe (`USER\sam\.arduinoIDE\plugins\` en Windows) y coloca ahí el archivo `.vsix` descargado.
 3. **Reiniciar el IDE:** cierra por completo Arduino IDE 2.x y vuelve a abrirlo para que reconozca el plugin.
 4. **Preparar el audio:** coloca tu archivo (por ejemplo `JeSuisSam.mp3`) dentro de la carpeta `data/` junto a `esp32_audio_node.ino`.
 5. **Subir el firmware (`→`):** conecta el ESP32-C3 por USB-C, selecciona el puerto `COM` y sube el `.ino`.
