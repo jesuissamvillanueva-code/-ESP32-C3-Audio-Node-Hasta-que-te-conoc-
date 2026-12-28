@@ -19,7 +19,7 @@ Nodo de audio offline basado en **ESP32-C3 SuperMini** y amplificador **MAX98357
 esp32-c3-audio-node/
 ├── README.md
 ├── assets/
-│   ├── componentes-electronicos.jpg
+│   ├── conexiones.jpg
 │   └── montaje-electronico.jpg
 └── esp32_audio_node/
     ├── esp32_audio_node.ino
