@@ -10,8 +10,8 @@
 #include "AudioOutputI2S.h"
 
 // ===== CONFIGURACION WI-FI LOCAL (IP FIJA, SIN INTERNET) =====
-const char* AP_SSID = "Love & Other Drugs";
-const char* AP_PASS = "genesis1"; // Minimo 8 caracteres obligatorios en WPA2
+const char* AP_SSID = "";
+const char* AP_PASS = ""; // Minimo 8 caracteres obligatorios en WPA2
 
 IPAddress AP_IP(192, 168, 4, 1);
 IPAddress AP_GATEWAY(192, 168, 4, 1);
